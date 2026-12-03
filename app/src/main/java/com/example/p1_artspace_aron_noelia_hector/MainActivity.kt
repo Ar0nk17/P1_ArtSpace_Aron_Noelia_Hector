@@ -13,13 +13,11 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
@@ -32,8 +30,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.rotate
-import androidx.compose.ui.graphics.vector.PathNode
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
@@ -120,33 +116,6 @@ fun GaleriaApp() {
                 verticalArrangement = Arrangement.Center
             ) {
 
-                Column (
-                    modifier = Modifier
-                        .fillMaxSize(),
-                    horizontalAlignment = Alignment.Start,) {
-                    Row () {
-                        Text(
-                            text = "Colección 01",
-                            style = MaterialTheme.typography.titleLarge,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.primary
-
-                        )
-
-                        HorizontalDivider(
-                            modifier = Modifier.padding(vertical = 12.dp, horizontal = 10.dp),
-                            thickness = 3.dp,
-                            color = MaterialTheme.colorScheme.primary
-
-                        )
-                    }
-                    Text(
-                        text = "Colección Animales",
-                        style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.SemiBold
-                    )
-                }
-
                 // Imagen actual
                 Image(
                     painter = painterResource(
@@ -161,30 +130,18 @@ fun GaleriaApp() {
 
                 Spacer(modifier = Modifier.height(16.dp))
 
-                // Titulo y año
-                Column (
-                    modifier = Modifier
-                        .fillMaxSize(),
-                    horizontalAlignment = Alignment.Start,) {
-                    Text(
-                        text = "${titulos[posicion]}",
-                        style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.Bold
-                    )
-                    Text(
-                        text = "${anios[posicion]}",
-                        style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.SemiBold,
-                        color = MaterialTheme.colorScheme.primary
-                    )
-                }
-
+                // Titulo y ano
+                Text(
+                    text = "${titulos[posicion]} (${anios[posicion]})",
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.Bold
+                )
 
                 Spacer(modifier = Modifier.height(8.dp))
 
                 // Contador
                 Text(
-                    text = "${posicion + 1}/${imagenes.size}",
+                    text = "Imagen ${posicion + 1} de ${imagenes.size}",
                     style = MaterialTheme.typography.bodyLarge
                 )
 
@@ -193,55 +150,26 @@ fun GaleriaApp() {
                 // Primera y Anterior
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
+
                     Button(
                         onClick = {
                             posicion = 0
                         },
+                        modifier = Modifier.weight(1f)
                     ) {
-                        Image(painter = painterResource(R.drawable.doble_flecha),
-                            contentDescription = "Flecha",
-                            modifier = Modifier.size(30.dp).rotate(180.0f)
-                        )
-                        Text("")
-
+                        Text("Primera")
                     }
+
                     Button(
                         onClick = {
                             posicion =
                                 (posicion - 1 + imagenes.size) % imagenes.size
                         },
+                        modifier = Modifier.weight(1f)
                     ) {
-                        Image(painter = painterResource(R.drawable.flecha),
-                            contentDescription = "Flecha",
-                            modifier = Modifier.size(30.dp).rotate(180.0f)
-                        )
-                        Text("")
-                    }
-                    Button(
-                        onClick = {
-                            posicion =
-                                (posicion + 1) % imagenes.size
-                        },
-                    ) {
-                        Image(painter = painterResource(R.drawable.flecha),
-                            contentDescription = "Flecha",
-                            modifier = Modifier.size(30.dp)
-                        )
-                        Text("")
-                    }
-                    Button(
-                        onClick = {
-                            posicion = imagenes.size - 1
-                        },
-                    ) {
-                        Image(painter = painterResource(R.drawable.doble_flecha),
-                            contentDescription = "Flecha",
-                            modifier = Modifier.size(30.dp)
-                        )
-                        Text("")
+                        Text("Anterior")
                     }
                 }
 
@@ -252,6 +180,25 @@ fun GaleriaApp() {
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
+
+                    Button(
+                        onClick = {
+                            posicion =
+                                (posicion + 1) % imagenes.size
+                        },
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        Text("Siguiente")
+                    }
+
+                    Button(
+                        onClick = {
+                            posicion = imagenes.size - 1
+                        },
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        Text("Ultima")
+                    }
                 }
             }
         }
@@ -261,11 +208,5 @@ fun GaleriaApp() {
 @Preview(showBackground = true)
 @Composable
 fun GaleriaPreview() {
-    GaleriaApp()
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
     GaleriaApp()
 }
