@@ -1,5 +1,6 @@
 
 package com.example.p1_artspace_aron_noelia_hector
+
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -149,21 +150,27 @@ fun GaleriaApp() {
 
                 Spacer(modifier = Modifier.height(24.dp))
 
-                // Primera y Anterior
+                // Los cuatro botones en una sola fila
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
 
+                    // Boton Primera
                     Button(
                         onClick = {
                             posicion = 0
                         },
                         modifier = Modifier.weight(1f)
                     ) {
-                        Text("Primera")
+                        Text(
+                            text = "Primera",
+                            fontSize = 10.sp
+                        )
                     }
 
+                    // Boton Anterior
                     Button(
                         onClick = {
                             posicion =
@@ -171,18 +178,13 @@ fun GaleriaApp() {
                         },
                         modifier = Modifier.weight(1f)
                     ) {
-                        Text("Anterior")
+                        Text(
+                            text = "Anterior",
+                            fontSize = 10.sp
+                        )
                     }
-                }
 
-                Spacer(modifier = Modifier.height(8.dp))
-
-                // Siguiente y Ultima
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-
+                    // Boton Siguiente
                     Button(
                         onClick = {
                             posicion =
@@ -190,16 +192,21 @@ fun GaleriaApp() {
                         },
                         modifier = Modifier.weight(1f)
                     ) {
-                        Text("Siguiente")
+
+                    R.drawable.animal1
                     }
 
+                    // Boton Ultima
                     Button(
                         onClick = {
                             posicion = imagenes.size - 1
                         },
                         modifier = Modifier.weight(1f)
                     ) {
-                        Text("Ultima")
+                        Text(
+                            text = "Ultima",
+                            fontSize = 10.sp
+                        )
                     }
                 }
             }
