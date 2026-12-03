@@ -35,6 +35,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 
 class MainActivity : ComponentActivity() {
 
@@ -89,8 +90,9 @@ fun GaleriaApp() {
             CenterAlignedTopAppBar(
                 title = {
                     Text(
-                        text = "Galeria de fotos",
-                        fontWeight = FontWeight.Bold
+                        text = "Galeria Zoológico",
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 35.sp
                     )
                 },
                 colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
