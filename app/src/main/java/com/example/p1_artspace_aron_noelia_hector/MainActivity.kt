@@ -40,6 +40,7 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.vector.PathNode
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -119,11 +120,14 @@ fun GaleriaApp() {
                         Text(
                             text = "Galería Noelia Héctor Arón",
                             fontWeight = FontWeight.Bold,
-                            fontSize = 30.sp
+                            fontSize = 30.sp,
+                            fontFamily = FontFamily.Cursive,
+                            color = MaterialTheme.colorScheme.onPrimary
                         )
                     },
                     colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
-                        containerColor = MaterialTheme.colorScheme.primaryContainer
+                        containerColor = MaterialTheme.colorScheme.primary,
+                        titleContentColor = MaterialTheme.colorScheme.onPrimary
                     )
                 )
             }
@@ -180,7 +184,8 @@ fun GaleriaApp() {
                         Text(
                             text = "Colección Animales",
                             style = MaterialTheme.typography.titleLarge,
-                            fontWeight = FontWeight.SemiBold
+                            fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.onPrimary
                         )
                     }
 
@@ -224,6 +229,7 @@ fun GaleriaApp() {
                         text = "${titulos[posicion]}",
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onPrimary,
                         fontSize = 40.sp
                     )
                     Text(
@@ -231,7 +237,7 @@ fun GaleriaApp() {
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.primary,
-                        fontSize = 32.sp
+                        fontSize = 25.sp
                     )
                 }
 
@@ -242,7 +248,8 @@ fun GaleriaApp() {
                 Text(
                     text = "${posicion + 1}/${imagenes.size}",
                     style = MaterialTheme.typography.bodyLarge,
-                    fontSize = 25.sp
+                    color = MaterialTheme.colorScheme.onPrimary,
+                    fontSize = 20.sp
                 )
 
                 Spacer(modifier = Modifier.height(16.dp))
