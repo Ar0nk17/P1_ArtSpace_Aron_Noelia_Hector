@@ -43,6 +43,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 
 class MainActivity : ComponentActivity() {
 
@@ -116,8 +117,9 @@ fun GaleriaApp() {
                 CenterAlignedTopAppBar(
                     title = {
                         Text(
-                            text = "Galeria de fotos",
-                            fontWeight = FontWeight.Bold
+                            text = "Galería Noelia Héctor Arón",
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 30.sp
                         )
                     },
                     colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
@@ -217,17 +219,19 @@ fun GaleriaApp() {
                 Column (
                     modifier = Modifier
                         .fillMaxSize(),
-                    horizontalAlignment = Alignment.Start,) {
+                    horizontalAlignment = Alignment.CenterHorizontally,) {
                     Text(
                         text = "${titulos[posicion]}",
                         style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 40.sp
                     )
                     Text(
                         text = "${anios[posicion]}",
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.SemiBold,
-                        color = MaterialTheme.colorScheme.primary
+                        color = MaterialTheme.colorScheme.primary,
+                        fontSize = 32.sp
                     )
                 }
 
@@ -237,7 +241,8 @@ fun GaleriaApp() {
                 // Contador
                 Text(
                     text = "${posicion + 1}/${imagenes.size}",
-                    style = MaterialTheme.typography.bodyLarge
+                    style = MaterialTheme.typography.bodyLarge,
+                    fontSize = 25.sp
                 )
 
                 Spacer(modifier = Modifier.height(16.dp))
@@ -247,7 +252,7 @@ fun GaleriaApp() {
                     progress = { (posicion + 1f) / imagenes.size },
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 32.dp),
+                        .padding(horizontal = 32.dp)
                 )
 
                 Spacer(modifier = Modifier.height(24.dp))
